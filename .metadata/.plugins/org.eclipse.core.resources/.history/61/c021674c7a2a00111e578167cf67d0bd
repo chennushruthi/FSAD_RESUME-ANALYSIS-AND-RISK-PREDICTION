@@ -1,0 +1,22 @@
+package chennu.com.studentexceptionapi.model;
+
+import jakarta.persistence.*;
+import lombok.Data;
+
+@Entity
+@Table(name = "resumes")
+@Data
+public class Resume {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private String name;
+    private String email;
+    private String phone;
+    private String skills;
+    private String experience;
+    private String education;
+    
+    // Getters and Setters (or use @Data from Lombok)
+}

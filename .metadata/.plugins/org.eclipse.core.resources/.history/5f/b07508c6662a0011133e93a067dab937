@@ -1,0 +1,42 @@
+package chennu.com.studentexceptionapi.service;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.repository.ResumeRepository;
+
+@Service
+public class ResumeService {
+
+    @Autowired
+    private ResumeRepository repository;
+
+    public Resume saveResume(Resume resume) {
+        return repository.save(resume);
+    }
+
+    public List<Resume> getAllResumes() {
+        return repository.findAll();
+    }
+
+    public Resume getResumeById(Long id) {
+        return repository.findById(id).orElse(null);
+    }
+
+    public Resume updateResume(Long id, Resume resume) {
+        if (repository.existsById(id)) {
+            resume.setId(id);
+            return repository.save(resume);
+        }
+        return null;
+    }
+
+    public boolean deleteResume(Long id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+}

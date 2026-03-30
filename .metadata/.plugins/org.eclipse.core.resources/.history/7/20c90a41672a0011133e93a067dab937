@@ -1,0 +1,51 @@
+package chennu.com.studentexceptionapi.service;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.model.ResumeEntity;
+import chennu.com.studentexceptionapi.repository.ResumeRepository;
+
+@Service
+public class ResumeService {
+
+    @Autowired
+    private ResumeRepository repository;
+
+    public ResponseEntity<ResumeEntity<Resume>> saveResume(Resume resume) {
+        Resume saved = repository.save(resume);
+        return ResponseEntity.ok(ResumeEntity.ok(saved));
+    }
+
+    public ResponseEntity<ResumeEntity<List<Resume>>> getAllResumes() {
+        List<Resume> resumes = repository.findAll();
+        return ResponseEntity.ok(ResumeEntity.ok(resumes));
+    }
+
+    public ResponseEntity<ResumeEntity<Resume>> getResumeById(Long id) {
+        Resume resume = repository.findById(id).orElse(null);
+        if (resume == null) {
+            return ResponseEntity.ok(ResumeEntity.notFound());
+        }
+        return ResponseEntity.ok(ResumeEntity.ok(resume));
+    }
+
+    public ResponseEntity<ResumeEntity<Resume>> updateResume(Long id, Resume resume) {
+        if (repository.existsById(id)) {
+            resume.setId(id);
+            Resume updated = repository.save(resume);
+            return ResponseEntity.ok(ResumeEntity.ok(updated));
+        }
+        return ResponseEntity.ok(ResumeEntity.notFound());
+    }
+
+    public ResponseEntity<ResumeEntity<String>> deleteResume(Long id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return ResponseEntity.ok(ResumeEntity.ok("Resume deleted successfully!"));
+        }
+        return ResponseEntity.ok(ResumeEntity.notFound());
+    }
+}

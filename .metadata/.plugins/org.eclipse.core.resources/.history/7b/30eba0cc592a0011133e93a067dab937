@@ -1,0 +1,69 @@
+package chennu.com.studentexceptionapi.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.service.ResumeService;
+
+@RestController
+@RequestMapping("/api/resumes")
+@CrossOrigin(origins = "*") // allow all origins
+public class ResumeController {
+
+    @Autowired
+    private ResumeService service;
+
+    // 1. Create Resume
+    @PostMapping
+    public ResponseEntity<Resume> createResume(@RequestBody Resume resume) {
+        Resume savedResume = service.saveResume(resume);
+        return ResponseEntity.ok(savedResume);
+    }
+
+    // 2. Get All Resumes
+    @GetMapping
+    public ResponseEntity<List<Resume>> getAllResumes() {
+        List<Resume> resumes = service.getAllResumes();
+        return ResponseEntity.ok(resumes);
+    }
+
+    // 3. Get Resume By ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Resume> getResumeById(@PathVariable Long id) {
+        Resume resume = service.getResumeById(id);
+        if (resume == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(resume);
+    }
+
+    // 4. Update Resume
+    @PutMapping("/{id}")
+    public ResponseEntity<Resume> updateResume(@PathVariable Long id, @RequestBody Resume resume) {
+        Resume updatedResume = service.updateResume(id, resume);
+        if (updatedResume == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(updatedResume);
+    }
+
+    // 5. Delete Resume
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteResume(@PathVariable Long id) {
+        boolean deleted = service.deleteResume(id);
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Resume deleted successfully!");
+    }
+
+    // 6. Test API
+    @GetMapping("/test")
+    public String test() {
+        return "Resume API is working!";
+    }
+}

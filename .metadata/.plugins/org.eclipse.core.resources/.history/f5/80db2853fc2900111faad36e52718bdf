@@ -1,0 +1,30 @@
+package chennu.com.studentexceptionapi.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.service.ResumeService;
+
+@RestController
+@RequestMapping("/api/resumes")
+@CrossOrigin
+public class ResumeController {
+
+    @Autowired
+    private ResumeService service;
+
+    // Save Resume
+    @PostMapping
+    public Resume createResume(@RequestBody Resume resume) {
+        return service.saveResume(resume);
+    }
+
+    // Get All Resumes
+    @GetMapping
+    public List<Resume> getAllResumes() {
+        return service.getAllResumes();
+    }
+}

@@ -1,0 +1,28 @@
+package chennu.com.studentexceptionapi.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class FrontendController {
+
+    @GetMapping("/")
+    public String home() {
+        return "login"; // This will load login.html
+    }
+    
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+    
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "dashboard";
+    }
+    
+    @GetMapping("/resumes")
+    public String resumes() {
+        return "resumes";
+    }
+}

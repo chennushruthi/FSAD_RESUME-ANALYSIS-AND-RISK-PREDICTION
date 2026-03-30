@@ -1,0 +1,55 @@
+package chennu.com.studentexceptionapi.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.service.ResumeService;
+
+@RestController
+@RequestMapping("/api/resumes")
+@CrossOrigin
+public class ResumeController {
+
+    @Autowired
+    private ResumeService service;
+
+    // ✅ 1. Create Resume (POST)
+    @PostMapping
+    public Resume createResume(@RequestBody Resume resume) {
+        return service.saveResume(resume);
+    }
+
+    // ✅ 2. Get All Resumes (GET)
+    @GetMapping
+    public List<Resume> getAllResumes() {
+        return service.getAllResumes();
+    }
+
+    // ✅ 3. Get Resume By ID (GET)
+    @GetMapping("/{id}")
+    public Resume getResumeById(@PathVariable Long id) {
+        return service.getResumeById(id);
+    }
+
+    // ✅ 4. Update Resume (PUT)
+    @PutMapping("/{id}")
+    public Resume updateResume(@PathVariable Long id, @RequestBody Resume resume) {
+        return service.updateResume(id, resume);
+    }
+
+    // ✅ 5. Delete Resume (DELETE)
+    @DeleteMapping("/{id}")
+    public String deleteResume(@PathVariable Long id) {
+        service.deleteResume(id);
+        return "Resume deleted successfully!";
+    }
+
+    // ✅ 6. Home/Test API (optional)
+    @GetMapping("/test")
+    public String test() {
+        return "Resume API is working!";
+    }
+}

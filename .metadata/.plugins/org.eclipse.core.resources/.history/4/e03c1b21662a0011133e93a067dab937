@@ -1,0 +1,61 @@
+package chennu.com.studentexceptionapi.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import chennu.com.studentexceptionapi.model.Resume;
+import chennu.com.studentexceptionapi.service.ResumeService;
+
+@RestController
+@RequestMapping("/api/resumes")
+@CrossOrigin
+public class ResumeController {
+
+    @Autowired
+    private ResumeService service;
+
+    // ✅ Create Resume
+    @PostMapping
+    public Resume createResume(@RequestBody Resume resume) {
+        return service.saveResume(resume);
+    }
+
+    // ✅ Get all resumes
+    @GetMapping
+    public List<Resume> getAllResumes() {
+        return service.getAllResumes();
+    }
+
+    // ✅ Get resume by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Resume> getResumeById(@PathVariable Long id) {
+        Resume resume = service.getResumeById(id);
+        if (resume == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(resume);
+    }
+
+    // ✅ Update resume
+    @PutMapping("/{id}")
+    public ResponseEntity<Resume> updateResume(@PathVariable Long id, @RequestBody Resume resume) {
+        Resume updated = service.updateResume(id, resume);
+        if (updated == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(updated);
+    }
+
+    // ✅ Delete resume
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteResume(@PathVariable Long id) {
+        boolean deleted = service.deleteResume(id);
+        if (!deleted) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok("Resume deleted successfully!");
+    }
+
+    // ✅ Test API
+    @GetMapping("/test")
+    public String test() {
+        return "Resume API is working!";
+    }
+}
